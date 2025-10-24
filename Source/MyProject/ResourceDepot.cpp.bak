@@ -1,0 +1,49 @@
+// Copyright Epic Games, Inc. All Rights Reserved.
+
+#include "ResourceDepot.h"
+#include "Components/StaticMeshComponent.h"
+
+AResourceDepot::AResourceDepot()
+{
+	PrimaryActorTick.bCanEverTick = false;
+
+	// Create root scene component
+	USceneComponent* Root = CreateDefaultSubobject<USceneComponent>(TEXT("Root"));
+	RootComponent = Root;
+
+	// Create depot mesh (building/base)
+	DepotMesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("DepotMesh"));
+	DepotMesh->SetupAttachment(RootComponent);
+	DepotMesh->SetRelativeScale3D(FVector(3.0f, 3.0f, 2.0f));
+
+	// Load default mesh
+	static ConstructorHelpers::FObjectFinder<UStaticMesh> CubeMesh(TEXT("/Engine/BasicShapes/Cube"));
+	if (CubeMesh.Succeeded())
+	{
+		DepotMesh->SetStaticMesh(CubeMesh.Object);
+	}
+
+	// Default properties
+	StoredResources = 0;
+	MaxStorageCapacity = 1000;
+}
+
+void AResourceDepot::BeginPlay()
+{
+	Super::BeginPlay();
+
+	StoredResources = 0;
+}
+
+void AResourceDepot::Tick(float DeltaTime)
+{
+	Super::Tick(DeltaTime);
+}
+
+void AResourceDepot::DepositResources(int32 Amount)
+{
+	int32 SpaceAvailable = MaxStorageCapacity - StoredResources;
+	int32 Deposited = FMath::Min(Amount, SpaceAvailable);
+
+	StoredResources += Deposited;
+}

@@ -1,0 +1,43 @@
+// Copyright Epic Games, Inc. All Rights Reserved.
+
+#pragma once
+
+#include "CoreMinimal.h"
+#include "GameFramework/Actor.h"
+#include "ResourceDepot.generated.h"
+
+UCLASS()
+class MYPROJECT_API AResourceDepot : public AActor
+{
+	GENERATED_BODY()
+
+public:
+	AResourceDepot();
+
+protected:
+	virtual void BeginPlay() override;
+
+public:
+	virtual void Tick(float DeltaTime) override;
+
+	// Mesh component
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Mesh")
+	UStaticMeshComponent* DepotMesh;
+
+	// Resource storage
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Resources")
+	int32 StoredResources;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Resources")
+	int32 MaxStorageCapacity;
+
+	// Methods
+	UFUNCTION(BlueprintCallable, Category = "Resources")
+	void DepositResources(int32 Amount);
+
+	UFUNCTION(BlueprintCallable, Category = "Resources")
+	int32 GetStoredResources() const { return StoredResources; }
+
+	UFUNCTION(BlueprintCallable, Category = "Resources")
+	bool IsFull() const { return StoredResources >= MaxStorageCapacity; }
+};

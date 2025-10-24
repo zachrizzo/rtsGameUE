@@ -1,0 +1,8 @@
+{
+	"SourceFiles": [
+		"D:\\MyProject\\Source\\MyProject\\MyProject.Build.cs",
+		"D:\\MyProject\\Source\\MyProject.Target.cs",
+		"D:\\MyProject\\Source\\MyProjectEditor.Target.cs"
+	],
+	"EngineVersion": "5.7.0"
+}
